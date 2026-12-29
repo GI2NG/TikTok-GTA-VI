@@ -1,0 +1,27 @@
+#include <windows.h>
+101 RCDATA "icon.png"
+102 RCDATA "tiktok.luau"
+103 RCDATA "page.js"
+104 RCDATA "TikTok.ini"
+1 VERSIONINFO
+FILEVERSION 2,1,0,0
+PRODUCTVERSION 2,1,0,0
+FILETYPE VFT_DLL
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040C04B0"
+    BEGIN
+      VALUE "FileDescription", "TikTok sur le telephone de GTA VI (Tequila)"
+      VALUE "FileVersion", "2.1.0"
+      VALUE "LegalCopyright", "Lettres de l'aide : DINish, Copyright 2021 The DINish Project Authors, licence SIL OFL 1.1"
+      VALUE "OriginalFilename", "TikTok.asi"
+      VALUE "ProductName", "TikTok pour Tequila"
+      VALUE "ProductVersion", "2.1.0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x040C, 1200
+  END
+END

@@ -1,0 +1,7 @@
+* text=auto
+*.sh text eol=lf
+src/page.js text eol=lf
+src/tiktok.luau text eol=lf
+src/TikTok.ini -text
+*.asi binary
+*.png binary
