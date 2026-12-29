@@ -669,7 +669,8 @@ class Web {
                 if (!alive() || FAILED(a.from(args))) return;
                 a->IsSuccess(&good);
                 a->WebErrorStatus(&status);
-                if (good || status == 14 /* remplacée par une autre */) return;
+                if (good || status == 14 /* annulée */) return;
+                if (status == 9 /* interrompue */ && clock_ms() - p.asked_at < 1500) return;  // la page d'avant, que celle-ci vient de remplacer
                 if (p.ready) return logf("Page (%s) : chargement incomplet (WebView2, erreur %d)", p.name, status);  // TikTok est là quand même
                 int wait = ++p.failures < 12 ? 5 * p.failures : 60;
                 logf("Page (%s) : TikTok ne répond pas (WebView2, erreur %d), nouvel essai dans %d s", p.name, status, wait);
@@ -771,6 +772,7 @@ class Web {
             p.kind = text.substr(6, 20);
             p.ready_at = p.beat_at = now;
             p.failures = 0;
+            p.retry_at = 0;
             p.view = "wait";
             if (&p == &home_) trouble_.clear();
             logf("Page (%s) : prête en %.1f s", p.kind.c_str(), (now - p.asked_at) / 1000);
